@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.env
+*.sqlite3
+
+# Deno / Node (Edge Function)
+node_modules/
+.deno/
+package-lock.json
+yarn.lock
+npm-debug.log
+*.tsbuildinfo
+
+# Supabase / Edge Functions
+supabase/.env
+supabase/functions/**/node_modules
+supabase/functions/**/package-lock.json
+supabase/functions/**/yarn.lock
+
+# Frontend
+frontend/*.log
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+*.swp

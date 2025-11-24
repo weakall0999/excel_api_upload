@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Excel</title>
+  <style>
+    #log {
+      border: 1px solid #ccc;
+      height: 200px;
+      overflow-y: auto;
+      white-space: pre-line;
+      padding: 1rem;
+      margin-top: 1rem;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Upload Excel (130 MB)</h2>
+  <input type="file" id="file" />
+  <button id="uploadBtn">Upload</button>
+  <div id="log"></div>
+
+  <script>
+    const logDiv = document.getElementById("log");
+    function log(msg) { logDiv.textContent += msg + "\n"; logDiv.scrollTop = logDiv.scrollHeight; }
+
+    document.getElementById("uploadBtn").addEventListener("click", async () => {
+      const file = document.getElementById("file").files[0];
+      if (!file) { log("❌ No file selected"); return; }
+      log(`🚀 Uploading ${file.name}...`);
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        const res = await fetch("https://YOUR_RENDER_APP.onrender.com/upload_excel", { method: "POST", body: formData });
+        const result = await res.json();
+        log("✅ Processing complete");
+        log(JSON.stringify(result, null, 2));
+      } catch (err) { log("❌ Error: " + err.message); }
+    });
+  </script>
+</body>
+
+</html>
